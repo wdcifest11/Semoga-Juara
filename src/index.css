@@ -1,0 +1,101 @@
+/* src/index.css */
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    background-color: #FAF9F6;
+    color: #2D1810;
+    font-family: "Poppins", sans-serif;
+    @apply antialiased;
+  }
+}
+
+/* Background Hero Utama */
+.hero-bg {
+  background-image:
+    linear-gradient(rgba(248, 232, 213, 0.4), rgba(248, 232, 213, 1)),
+    url("./assets/bg-web.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 100svh;
+}
+
+/* Gaya Kartu Premium */
+.cozy-card {
+  @apply bg-white border border-[#E6D5C3] rounded-[2.5rem] shadow-[0_8px_30px_rgb(45_24_16_/_0.03)] transition-all duration-500 ease-in-out;
+}
+
+.cozy-card:hover {
+  @apply shadow-[0_20px_50px_rgba(217_119_87_/_0.15)] -translate-y-2 border-[#D97757];
+}
+
+/* --- SISTEM ANIMASI PINDAH SECTION --- */
+
+/* State Awal: Sembunyi & Turun */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* State Akhir: Muncul (Triggered by JS) */
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animasi Slide Up Standar */
+.animate-slide-up {
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar agar lebih estetik */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E6D5C3;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f9a826;
+}
+
+/* Animasi untuk Notification Toast */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s ease-out forwards;
+}
